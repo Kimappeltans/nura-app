@@ -8,6 +8,8 @@
      the scene still reaches the bottom of the screen (at 100svh a strip showed under it) */
   height: calc(100vh - var(--hdr)); height: calc(100lvh - var(--hdr));
   overflow: hidden; z-index: 0;
+  /* Keep the pinned scene on its own layer during native touch scrolling. */
+  transform: translateZ(0);
 }
 /* story.js measures the window against this: its height with the address bar showing,
    which stays the same as the bar goes and comes back */
