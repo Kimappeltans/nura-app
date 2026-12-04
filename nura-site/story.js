@@ -93,11 +93,16 @@
   // or came back.
   const probe = saga.appendChild(document.createElement('div'));
   probe.className = 'saga-vh';
-  let view = window.innerHeight;
+  let view = window.innerHeight, centers = [], geometry = '';
   const frame = () => {
     view = probe.offsetHeight || window.innerHeight;
     const hdr = document.querySelector('header');
     const hdrH = hdr && /sticky|fixed/.test(getComputedStyle(hdr).position) ? hdr.offsetHeight : 0;
+    const size = [stage.clientWidth, stage.clientHeight, view, hdrH].join(':');
+    // Address-bar resize events must not reset framing or rewrite text spacing.
+    // svh/lvh stay fixed while browser chrome moves; real size changes still reframe.
+    if (size === geometry) return;
+    geometry = size;
     saga.style.setProperty('--hdr', hdrH + 'px');
     const r = stage.getBoundingClientRect();
     const sw = Math.max(1, r.width), sh = Math.max(1, r.height);
@@ -152,13 +157,20 @@
     vb = { x: 790 - cx * k, w: W, y0, H };
     svg.setAttribute('viewBox', `${vb.x.toFixed(1)} ${y0.toFixed(1)} ${W.toFixed(1)} ${H.toFixed(1)}`);
     waterG.setAttribute('y2', (y0 + H).toFixed(1));
+    centers = steps.map(st => {
+      const r = st.getBoundingClientRect();
+      return r.top + window.scrollY + r.height / 2;
+    });
+    // On mobile the first touch should advance the scene, with no lead-in scroll.
+    if (small) centers[0] = Math.max(centers[0], view * 0.55);
     inView = stars.filter((st) => st.x > vb.x - 4 && st.x < vb.x + W + 4 && st.y > y0 - 4);
   };
 
   // ---------- scroll -> s ----------
   const progress = () => {
-    const line = view * 0.55;
-    const c = steps.map((st) => { const r = st.getBoundingClientRect(); return r.top + r.height / 2; });
+    // Scroll only reads the scroll offset, not layout after the SVG was painted.
+    const line = window.scrollY + view * 0.55;
+    const c = centers;
     if (line <= c[0]) return 0;
     for (let i = 0; i < c.length - 1; i++) {
       if (line < c[i + 1]) return i + (line - c[i]) / (c[i + 1] - c[i]);
@@ -204,15 +216,16 @@
     el.far.setAttribute('opacity', ss(0.5, 1.2, s).toFixed(3));
     el.mound.setAttribute('fill', ramp([[0, '#141C4C'], [4.3, '#20255A'], [5.0, '#C99772'], [5.6, '#DDB08A']], s));
 
-    // Nu under the surface, then peeking out
-    const nuY = L + lerp(40, -128, ss(0.5, 1.5, s)) + Math.sin(t * 1.2) * 3;
+    // Figures move with the story, never bob independently of the scroll.
+    // Nu is already peeking above the water on arrival on a phone.
+    const nuY = L + lerp(small ? -76 : 40, -128, small ? ss(0, 0.85, s) : ss(0.5, 1.5, s));
     el.nu.setAttribute('y', nuY.toFixed(1));
     const glintO = (1 - ss(0.8, 1.3, s)) * (0.55 + 0.35 * Math.sin(t * 1.6));
     set(el.glint, { cy: (L - 2).toFixed(1), opacity: glintO.toFixed(3) });
 
     // the Benben rises out of the water
     const rise = ss(1.4, 2.0, s);
-    set(el.benben, { y: (424 + (1 - rise) * 190 + Math.sin(t * 0.9) * (rise > 0.99 ? 2 : 0)).toFixed(1), opacity: ss(1.4, 1.7, s).toFixed(3) });
+    set(el.benben, { y: (424 + (1 - rise) * 190).toFixed(1), opacity: ss(1.4, 1.7, s).toFixed(3) });
 
     // the pyramid outline and its capstone
     const draw3 = ss(2.4, 3.0, s), fade3 = 1 - ss(3.6, 4.1, s);
@@ -273,7 +286,7 @@
     const rp2 = pt(uRa);
     set(el.ra, {
       x: (rp2.x - 75).toFixed(1),
-      y: (rp2.y - 75 + Math.sin(t * 1.4) * 3).toFixed(1),
+      y: (rp2.y - 75).toFixed(1),
       opacity: ss(5.55, 5.75, s).toFixed(3),
     });
     el.arcDone.setAttribute('opacity', ss(5.6, 5.8, s).toFixed(3));
@@ -318,21 +331,24 @@
   // With Reduce Motion nothing drifts or rises as you scroll: the scene is one passage's
   // picture at a time, and changes to the next at once
   const at = () => (reduce.matches ? Math.round(progress()) : progress());
+  const touch = matchMedia('(pointer: coarse)');
+  const ambient = () => !reduce.matches && !touch.matches && !small;
   let visible = true, raf = 0, t0 = performance.now();
   const tick = (now) => {
     raf = 0;
-    const t = reduce.matches ? 0 : (now - t0) / 1000;
+    const t = ambient() ? (now - t0) / 1000 : 0;
     draw(at(), t);
-    if (visible && !reduce.matches) raf = requestAnimationFrame(tick);
+    if (visible && ambient()) raf = requestAnimationFrame(tick);
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
 
   new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) kick(); }).observe(saga);
   window.addEventListener('scroll', kick, { passive: true });
   window.addEventListener('resize', () => { frame(); kick(); });
+  touch.addEventListener?.('change', kick);
   reduce.addEventListener?.('change', kick);
   // the passages settle with the font, and the horizon is set by how tall they are
-  document.fonts?.ready.then(() => { frame(); kick(); });
+  document.fonts?.ready.then(() => { geometry = ''; frame(); kick(); });
   frame();
   draw(at(), 0);
   kick();
