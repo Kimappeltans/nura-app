@@ -28,7 +28,7 @@
 <link rel="preload" href="fonts/InterTight-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InterTight-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InterTight-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=preview1">
+<link rel="stylesheet" href="site.css?v=preview2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -144,6 +144,44 @@
         <div class="demo-focus" hidden><img src="assets/ra-small.webp" width="72" height="81" alt="Ra"><p class="focus-label">One thing. Your pace.</p><h3 class="focus-title"></h3><p>You can stop whenever you need to. Everything else is held.</p><button type="button" class="btn btn-coral" data-demo-done>Done for now</button><button type="button" class="link" data-demo-back>Choose again</button></div>
         <div class="demo-complete" hidden><img src="assets/nu-hug-still.webp" width="80" height="98" alt="Nu holding the rest"><h3>That counts.</h3><p class="completed-title"></p><p>Take a breath. You can leave the rest here.</p><button type="button" class="btn btn-coral" data-demo-another>Pick another thing</button><a class="link" href="index.html#early-access">About the beta</a></div>
         <ol class="bd-list"></ol>
+      </div>
+    </div>
+  </div>
+<div class="wrap sun-caption"><p class="eyebrow">A little rhythm for your day</p><h2>One day. <span class="mh">One next step.</span></h2><p>Ra follows your day while Nu holds the rest.</p></div>
+  <!-- the stage stays put while the sun crosses it (site.js pins it on a desktop tall enough) -->
+  <div class="hx-run">
+    <div class="hx-stage">
+      <div class="hx-sun" aria-hidden="true"></div>
+      <svg class="hx-line" aria-hidden="true"></svg>
+      <figure class="phone live" role="img" aria-label="Nura's Home: the day's path from 7:00 to 11:00, and the three things Nu is holding: Prepare slides for Monday, Review the Q3 numbers, and in front, Draft the proposal outline, 25 minutes, with Begin.">
+        <!-- the app's Home, drawn: the page's line is its day path, and the day's things land in its stack (site.js) -->
+        <div class="scr" aria-hidden="true">
+          <div class="sb"><span data-clock>8:45</span><span class="sbi"><i class="sig"></i><i class="bat"></i></span></div>
+          <div class="tp"><i class="wordmark"></i></div>
+          <p class="hi" data-hi>Good evening.</p>
+          <div class="day"><i class="hz"></i><i class="s"></i><i class="e"></i>
+            <div class="ends"><span><b>7:00</b>Start</span><span class="r"><b>11:00</b>Day ends</span></div>
+          </div>
+          <p class="hold">NU IS HOLDING · <span data-held>3</span></p>
+          <div class="stack">
+            <div class="row lil" data-slot><span class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg></span><b>Prepare slides for Monday</b><span class="v">45<small>min</small></span></div>
+            <div class="row pnk" data-slot><span class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M7 16V10M12 16V6M17 16v-4"/></svg></span><b>Review the Q3 numbers</b><span class="v">4:00<small>PM</small></span></div>
+            <div class="front" data-slot><img class="nu" src="assets/nu-wave.webp" alt=""><small><span class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg></span>Nu found this one</small><b>Draft the proposal outline</b><em>Fits before 9:30 PM · High priority</em><div class="row2"><span class="begin">Begin</span><span class="m">25<small>min</small></span></div></div>
+          </div>
+          <div class="tb"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 11.2 12 4l8 7.2v7.3a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/><path d="M9.5 20v-5.5h5V20"/></svg>Home</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M8 9h8M8 12h8M8 15h5"/></svg>Tasks</span><span class="mid"><i class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 8h16M8 4v4M16 4v4"/><rect x="4" y="5" width="16" height="15" rx="4"/><path d="M8 12h3M8 15h5"/></svg>Calendar</span><span><i class="you"><img src="assets/ra-small.webp" width="48" height="54" alt=""></i>You</span></div>
+        </div>
+      </figure>
+      <div class="hx-chip c1" aria-hidden="true">
+        <span class="dot"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg></span>
+        <span><b>Prepare slides for Monday</b><small>Nu is holding</small></span><span class="t">45<em>min</em></span>
+      </div>
+      <div class="hx-chip c2" aria-hidden="true">
+        <span class="dot"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M7 16V10M12 16V6M17 16v-4"/></svg></span>
+        <span><b>Review the Q3 numbers</b><small>Before Friday's check-in</small></span><span class="t">4:00<em>PM</em></span>
+      </div>
+      <div class="hx-chip c3" aria-hidden="true">
+        <span class="dot"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg></span>
+        <span><b>Draft the proposal outline</b><small>Nu found this one · fits before 9:30 PM</small></span><span class="t">25<em>min</em></span>
       </div>
     </div>
   </div>
@@ -316,6 +354,6 @@
 </footer>
 
 <script src="assets/nura-parser.js?v=6"></script>
-<script src="site.js?v=preview1"></script>
+<script src="site.js?v=preview2"></script>
 </body>
 </html>

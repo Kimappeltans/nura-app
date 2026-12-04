@@ -1,28 +1,15 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Nura · App flow preview</title><link rel="stylesheet" href="site.css?v=preview1"></head><body class="app-prototype"><header><div class="bar wrap"><a href="index.html" aria-label="Nura landing preview"><span class="wordmark"></span></a><a class="link" href="index.html">Landing preview</a></div></header><main class="wrap prototype-main"><p class="preview-banner">App flow prototype · Your entries stay in this preview</p><div class="prototype-heading"><span class="eyebrow">A little less to carry</span><h1>What’s on your mind?</h1><p class="lead">Put it down in any order. We’ll find somewhere to start.</p><button class="prototype-restart" type="button" data-demo-recover>Try coming back after a week away</button></div>    <div class="bd">
-      <div class="bd-say">
-        <div class="demo-k">You say it</div>
-        <p class="bd-mess">ugh ok so I need to finish the website before friday, call the dentist, send Sarah the deck and I'm completely overwhelmed</p>
-        <form class="demo-form">
-          <label class="sr" for="mess">What's going on?</label>
-          <input id="mess" autocomplete="off" maxlength="240" placeholder="Everything on your mind, in any order">
-          <button type="submit">Tell Nu</button>
-        </form>
-        <div class="demo-tries"><span>Or try</span><button type="button">sort out my taxes by next week, book flights for mum's birthday, reply to Dana 10 min</button><button type="button">plan the team offsite, fix the bike, groceries tomorrow</button></div>
-      </div>
-      <div class="bd-sort" aria-live="polite"><button class="prototype-restart" type="button" data-demo-restart>Tell Nu something else</button>
-        <div class="demo-k">Nu sorts it</div>
-        <p class="bd-wait" hidden><img loading="lazy" src="assets/nu-listen.webp" width="720" height="720" alt="" aria-hidden="true"><span></span></p>
-        <p class="bd-reply" hidden></p>
-        <div class="front bd-front" hidden>
-          <small>Start with</small>
-          <b class="bf-title"></b>
-          <em class="bf-fact"></em>
-          <div class="row"><button class="begin" type="button" data-demo-begin>Begin</button><span class="m bf-min"></span></div>
-        </div>
-        <div class="demo-adjust" hidden><button type="button" data-demo-five>I only have 5 minutes</button><button type="button" data-demo-next>Something else</button></div>
-        <div class="demo-focus" hidden><img src="assets/ra-small.webp" width="72" height="81" alt="Ra"><p class="focus-label">One thing. Your pace.</p><h3 class="focus-title"></h3><p>You can stop whenever you need to. Everything else is held.</p><button type="button" class="btn btn-coral" data-demo-done>Done for now</button><button type="button" class="link" data-demo-back>Choose again</button></div>
-        <div class="demo-complete" hidden><img src="assets/nu-hug-still.webp" width="80" height="98" alt="Nu holding the rest"><h3>That counts.</h3><p class="completed-title"></p><p>Take a breath. You can leave the rest here.</p><button type="button" class="btn btn-coral" data-demo-another>Pick another thing</button><a class="link" href="index.html#early-access">About the beta</a></div>
-        <ol class="bd-list"></ol>
-      </div>
-    </div>
-<p class="prototype-caption">Preview the first useful moment. Profile setup, reminders and the longer introduction can follow when you need them.</p></main><script src="assets/nura-parser.js?v=6"></script><script src="site.js?v=preview1"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Nura · Real app flow preview</title>
+<link rel="stylesheet" href="site.css?v=preview2"><link rel="stylesheet" href="app-preview.css?v=2">
+</head>
+<body class="real-app-preview">
+<div class="preview-chrome"><a href="index.html">Landing preview</a><span>App preview · sample data</span><a href="https://kimappel.com/project/nura" target="_blank" rel="noopener">Portfolio reference</a></div>
+<div class="app-device"><main id="app-screen" tabindex="-1"></main><nav class="app-navigation" aria-label="App navigation"></nav></div>
+<p class="preview-footnote">Based on the real Nura app demo. Changes stay in this preview.</p>
+<details class="recording-reference"><summary>Watch the original app recording</summary><video controls playsinline preload="none" poster="assets/demo-reference-poster.jpg"><source src="assets/demo-reference.mp4" type="video/mp4"></video></details>
+<div id="app-announcement" class="sr" role="status" aria-live="polite"></div>
+<script src="assets/nura-parser.js?v=6"></script><script src="app-preview.js?v=2"></script>
+</body></html>

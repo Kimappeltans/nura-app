@@ -822,3 +822,10 @@ body:has(.hero.sky) header { margin-bottom: 0; }
 .bd .demo-form input { min-height: 52px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: #FAFBFF; }
 .app-prototype .bd:not(.has-result) .bd-mess { display: none; }
 .app-prototype .prototype-heading .prototype-restart { margin: 18px 0 0; }
+/* Keep Ra's original scroll-driven journey through the app, after the quick demo. */
+.sun-caption { text-align: center; margin-top: 56px; }
+.sun-caption .eyebrow { margin-bottom: 18px; }
+.sun-caption h2 { font-size: clamp(32px, 4vw, 52px); }
+.sun-caption > p:last-child { color: var(--sub); margin-top: 16px; font-size: 17px; }
+.hero.sky .hx-run { margin-top: 36px; }
+html, body { overflow: visible; }

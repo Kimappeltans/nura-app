@@ -741,6 +741,11 @@ if (bd && window.NuraParser) {
     front.hidden = false;
   };
   bd.querySelector('[data-demo-begin]').addEventListener('click', () => {
+    if (!appPreview) {
+      const params = new URLSearchParams({ task: chosen(), minutes: front.querySelector('.bf-min').textContent.match(/\d+/)?.[0] || '10' });
+      location.href = 'app-preview.html#' + params.toString();
+      return;
+    }
     focusPanel.querySelector('.focus-title').textContent = chosen(); mode('focus');
     focusPanel.querySelector('button').focus({ preventScroll: true });
   });
