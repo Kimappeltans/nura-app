@@ -65,7 +65,7 @@ html, body, section.saga { overflow: visible; }
 }
 
 /* a title for screen readers and search, not shown */
-.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.sr-only, .saga-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* SVG type */
 .saga-svg text { font-family: var(--font, 'Inter Tight', system-ui, sans-serif); }
@@ -103,3 +103,15 @@ html, body, section.saga { overflow: visible; }
 .maker .wrap { display: grid; justify-items: center; text-align: center; }
 .maker .story-p { margin-inline: auto; }
 .maker-sign { margin: 26px 0 0; font-size: 20px; font-weight: 650; color: var(--ink, #171313); }
+
+/* Open with a visible character and introduction, then keep the mobile story moving. */
+@media (max-width: 899px) {
+  .saga-step { min-height: 64svh; }
+  .saga-step:first-child { min-height: 78svh; }
+  .saga-step.saga-pause { min-height: 28svh; }
+  .saga-title {
+    position: static; width: auto; height: auto; margin: 0 0 16px; padding: 0;
+    overflow: visible; clip: auto; white-space: normal;
+    font-size: 30px; line-height: 1.05; color: inherit;
+  }
+}

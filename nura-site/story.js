@@ -161,6 +161,8 @@
       const r = st.getBoundingClientRect();
       return r.top + window.scrollY + r.height / 2;
     });
+    // On mobile the first touch should advance the scene, with no lead-in scroll.
+    if (small) centers[0] = Math.max(centers[0], view * 0.55);
     inView = stars.filter((st) => st.x > vb.x - 4 && st.x < vb.x + W + 4 && st.y > y0 - 4);
   };
 
@@ -215,7 +217,8 @@
     el.mound.setAttribute('fill', ramp([[0, '#141C4C'], [4.3, '#20255A'], [5.0, '#C99772'], [5.6, '#DDB08A']], s));
 
     // Figures move with the story, never bob independently of the scroll.
-    const nuY = L + lerp(40, -128, ss(0.5, 1.5, s));
+    // Nu is already peeking above the water on arrival on a phone.
+    const nuY = L + lerp(small ? -76 : 40, -128, small ? ss(0, 0.85, s) : ss(0.5, 1.5, s));
     el.nu.setAttribute('y', nuY.toFixed(1));
     const glintO = (1 - ss(0.8, 1.3, s)) * (0.55 + 0.35 * Math.sin(t * 1.6));
     set(el.glint, { cy: (L - 2).toFixed(1), opacity: glintO.toFixed(3) });
