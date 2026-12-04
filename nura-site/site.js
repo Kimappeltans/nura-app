@@ -257,7 +257,7 @@ if (live && line) {
 
 // The early-access form: sent in the background (Netlify Forms reads a plain
 // urlencoded POST), then a quiet line instead of the form.
-const signup = document.querySelector('form.signup');
+const signup = document.querySelector('form.signup:not([name="preview-interest"])');
 if (signup) {
   const state = document.querySelector('.form-state'), btn = signup.querySelector('button');
   let sending = false;
@@ -334,6 +334,7 @@ if (learn) {
 const nm = document.querySelector('.nm');
 if (nm && window.NuraParser) {
   const P = window.NuraParser;
+  let recovering = false;
   const $ = q => nm.querySelector(q);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const NOW = new Date().setHours(14, 10, 0, 0);
@@ -502,11 +503,12 @@ if (nm && window.NuraParser) {
 const bd = document.querySelector('.bd');
 if (bd && window.NuraParser) {
   const P = window.NuraParser;
+  let recovering = false;
   const mess = bd.querySelector('.bd-mess'), reply = bd.querySelector('.bd-reply');
   const list = bd.querySelector('.bd-list'), front = bd.querySelector('.bd-front');
   const waiting = bd.querySelector('.bd-wait');
   const hold = say => { waiting.hidden = !say; if (say) waiting.querySelector('span').textContent = say; };
-  const wait = ms => new Promise(r => setTimeout(r, still ? 0 : ms));
+  const wait = ms => new Promise(r => setTimeout(r, still ? 0 : Math.min(ms, 75)));
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   // "ugh ok so I need to…": how it was said, not what to do
   const OPEN = /^(?:(?:ugh|ok|okay|so|um|well|right|hmm|oh|argh)[,.!]?\s+)+/i;
@@ -662,6 +664,7 @@ if (bd && window.NuraParser) {
       snooze_count: 0, parent_id: null, piece: p }));
     const today = new Date(now).toDateString();
     const anchors = tasks.filter(t => t.has_time && t.due_at && new Date(t.due_at).toDateString() === today).map(t => t.due_at);
+    if (recovering && tasks.length) return { task: tasks.reduce((a,b) => (a.est_minutes || 30) <= (b.est_minutes || 30) ? a : b), facts: ['A small way back in. No catching up required.'] };
     return P.rankActions(tasks, { now, dayEndMin: 23 * 60, energy: 'steady', anchors })[0] ?? null;
   };
   // Plan it with Nu: its own step, after it's put down. The path, as the app
@@ -716,11 +719,63 @@ if (bd && window.NuraParser) {
     return li;
   };
 
+  const appPreview = document.body.classList.contains('app-prototype');
+  const focusPanel = bd.querySelector('.demo-focus'), completePanel = bd.querySelector('.demo-complete');
+  const adjust = bd.querySelector('.demo-adjust');
+  let completed = new Set(), baseTask = null;
+  const mode = state => {
+    bd.classList.toggle('is-focusing', state === 'focus');
+    bd.classList.toggle('is-complete', state === 'complete');
+    focusPanel.hidden = state !== 'focus'; completePanel.hidden = state !== 'complete';
+  };
+  const chosen = () => front.querySelector('.bf-title').textContent;
+  const chooseAnother = () => {
+    mode('ready');
+    const remaining = [...list.children].filter(li => !completed.has(li.querySelector('b')?.textContent));
+    const candidate = remaining.find(li => li.querySelector('b')?.textContent !== chosen()) || remaining[0];
+    if (!candidate) { go(seed, false); return; }
+    baseTask = candidate.querySelector('b').textContent;
+    front.querySelector('.bf-title').textContent = baseTask;
+    front.querySelector('.bf-fact').textContent = 'Another thing you put down. You can choose what fits.';
+    front.querySelector('.bf-min').textContent = '';
+    front.hidden = false;
+  };
+  bd.querySelector('[data-demo-begin]').addEventListener('click', () => {
+    focusPanel.querySelector('.focus-title').textContent = chosen(); mode('focus');
+    focusPanel.querySelector('button').focus({ preventScroll: true });
+  });
+  bd.querySelector('[data-demo-back]').addEventListener('click', () => { mode('ready'); front.querySelector('button').focus({ preventScroll: true }); });
+  bd.querySelector('[data-demo-done]').addEventListener('click', () => {
+    completed.add(baseTask || chosen());
+    [...list.children].filter(li => li.querySelector('b')?.textContent === (baseTask || chosen())).forEach(li => li.hidden = true); completePanel.querySelector('.completed-title').textContent = chosen(); mode('complete');
+    completePanel.querySelector('button').focus({ preventScroll: true });
+  });
+  bd.querySelector('[data-demo-another]').addEventListener('click', chooseAnother);
+  bd.querySelector('[data-demo-next]').addEventListener('click', chooseAnother);
+  bd.querySelector('[data-demo-five]').addEventListener('click', () => {
+    const title = front.querySelector('.bf-title');
+    if (!title.textContent.startsWith('Spend five minutes on: ')) title.textContent = 'Spend five minutes on: ' + title.textContent;
+    front.querySelector('.bf-fact').textContent = 'Just make a little progress. You can stop after five minutes.';
+    front.querySelector('.bf-min').textContent = '5 min';
+  });
+  document.querySelector('[data-demo-recover]')?.addEventListener('click', () => {
+    recovering = true;
+    document.querySelector('.prototype-heading h1').textContent = 'Welcome back.';
+    document.querySelector('.prototype-heading .lead').textContent = 'You don’t have to catch up. Let’s start with something small.';
+    go('water the plants 2 min, reply to Maya 5 min, work on the report 20 min', false);
+  });
+  bd.querySelector('[data-demo-restart]')?.addEventListener('click', () => {
+    recovering = false; bd.classList.remove('has-result'); mode('ready');
+    document.querySelector('.prototype-heading h1').textContent = 'What’s on your mind?';
+    document.querySelector('.prototype-heading .lead').textContent = 'Put it down in any order. We’ll find somewhere to start.';
+    const input = bd.querySelector('#mess'); input.focus();
+  });
   let run = 0, paths = 0;
   const go = async (text, typed) => {
     text = text.trim();
     if (!text) return;
     const me = ++run;
+    mode('ready'); completed = new Set(); adjust.hidden = true;
     started = true;                                        // a try of your own is never replaced by the example
     const { load, pieces } = read(text);
     list.textContent = ''; front.hidden = true; reply.hidden = true;
@@ -760,12 +815,14 @@ if (bd && window.NuraParser) {
     await wait(400);
     const d = pick(things);
     if (!d || me !== run) return;
+    baseTask = d.task.title;
     front.querySelector('.bf-title').textContent = d.task.title;
     front.querySelector('.bf-fact').textContent = d.facts.slice(0, 2).join(' · ');
     const min = front.querySelector('.bf-min');
     min.replaceChildren();
     if (d.task.est_minutes) min.append(String(d.task.est_minutes), el('small', '', 'min'));
-    front.hidden = false;
+    front.hidden = false; adjust.hidden = false; bd.classList.add('has-result');
+    if (appPreview) front.scrollIntoView({ block: 'center', behavior: still ? 'instant' : 'smooth' });
     front.style.animation = 'none'; void front.offsetWidth; front.style.animation = '';
     const p = d.task.piece;
     if (p && p.li && p.kind !== 'project') p.li.classList.add('picked');
@@ -773,12 +830,12 @@ if (bd && window.NuraParser) {
 
   // on view, once: its own mess, typed out and sorted
   const seed = mess.textContent;
-  mess.textContent = '';
+  mess.textContent = appPreview ? 'No need to sort it first.' : seed;
   let started = false;
-  new IntersectionObserver(([e]) => {
+  if (!appPreview) new IntersectionObserver(([e]) => {
     if (!e.isIntersecting || started) return;
     started = true;
-    go(seed, true);
+    go(seed, false);
   }, { threshold: 0.35 }).observe(bd);
   bd.querySelector('.demo-form').addEventListener('submit', e => {
     e.preventDefault();
@@ -788,6 +845,11 @@ if (bd && window.NuraParser) {
     // on a phone the keyboard would cover what Nu sorts
     if (matchMedia('(max-width: 860px)').matches) input.blur();
   });
-  bd.querySelectorAll('.demo-tries button').forEach(b => b.addEventListener('click', () => go(b.textContent, true)));
+  bd.querySelectorAll('.demo-tries button').forEach(b => b.addEventListener('click', () => go(b.textContent, false)));
 }
 
+
+const previewInterest = document.querySelector('form[name="preview-interest"]');
+previewInterest?.addEventListener('submit', event => {
+  event.preventDefault(); document.querySelector('.form-state').textContent = 'This is a design preview. No email was sent or saved.';
+});
