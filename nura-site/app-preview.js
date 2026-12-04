@@ -46,7 +46,7 @@
   const runningPill = () => session && !['session','wrap'].includes(view) ? button('Return to your focus session','session','dark') : '';
   const top = () => `<div class="app-top"><span class="wordmark" role="img" aria-label="Nura"></span><img class="app-avatar" src="assets/nu-wave.webp" alt="Nu"></div>`;
   const home = () => {
-    const task = current(); const others = tasks.filter(t => t.id !== task?.id).slice(0,matchMedia('(max-height:740px) and (max-width:600px)').matches ? 1 : 2).reverse();
+    const task = current(); const others = tasks.filter(t => t.id !== task?.id).slice(0,matchMedia('(max-height:860px) and (max-width:600px)').matches ? 1 : 2).reverse();
     return `${top()}${runningPill()}<h1 class="app-title">Good evening.</h1>${day()}<span class="app-label">Nu is holding · ${tasks.length}</span><div class="app-card-stack">${others.map(t=>`<button type="button" class="app-held" data-action="pick" data-id="${esc(t.id)}"><span class="held-title">${esc(t.title)}</span><span class="held-time">${t.minutes || ''}<small>${t.minutes ? ' min' : ''}</small></span></button>`).join('')}${pickCard(task)}</div>${task ? `<button type="button" class="app-quiet" data-action="why">Why this one?</button>${showWhy ? `<div class="app-explanation">${esc(task.reason)}. ${task.project ? esc(task.first) : 'This is one of the things you put down. Choose another card if something else fits better.'}</div>` : ''}` : ''}<div class="app-adjust"><button type="button" data-action="capture">Tell Nu something else</button><button type="button" data-action="recover">Back after a week away?</button></div>`;
   };
   const project = () => {

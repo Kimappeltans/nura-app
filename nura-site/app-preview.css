@@ -84,7 +84,7 @@
  .app-navigation { position: sticky; bottom: 0; z-index: 5; border-radius: 0; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
  .preview-footnote, .recording-reference { padding-inline: 22px; }
 }
-@media (max-height: 740px) and (max-width: 600px) {
+@media (max-height: 860px) and (max-width: 600px) {
  .app-top { margin-bottom: 14px; }
  .app-title { margin-block: 10px; font-size: 29px; }
  .app-day svg { height: 104px; }
@@ -97,7 +97,7 @@
 @media (prefers-reduced-motion: reduce) { .app-device * { scroll-behavior: auto; animation: none; transition: none; } }
 
 html:has(.real-app-preview) { overflow: visible; }
-@media (max-height: 740px) and (max-width: 600px) {
+@media (max-height: 860px) and (max-width: 600px) {
  .app-top { margin-bottom: 8px; }
  .app-avatar { width: 34px; height: 34px; }
  .app-day { margin: 6px 0 10px; }
@@ -118,3 +118,5 @@ html:has(.real-app-preview) { overflow: visible; }
  .pick-bottom { margin-top: 12px; }
  .app-pick .pick-title { margin-top: 12px; margin-bottom: 8px; }
 }
+.app-row > span:not(.minutes) { min-width: 0; overflow-wrap: anywhere; }
+.app-row .minutes { flex: none; }
